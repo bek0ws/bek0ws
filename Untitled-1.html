@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>AutoDrive Premium</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="logo">AutoDrive</div>
+  <nav>
+    <a href="#cars">Авто</a>
+    <a href="#about">О нас</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <div class="actions">
+    <span id="user-panel"></span>
+    <button id="loginBtn">Войти</button>
+    <button id="logoutBtn">Выйти</button>
+    <button id="cartBtn">🛒 <span id="cart-count">0</span></button>
+    <button id="themeBtn">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Премиальные автомобили 2026</h1>
+  <p>Лучшие цены в Астане</p>
+  <a href="#cars" class="hero-btn">Смотреть каталог</a>
+</section>
+
+<section id="cars" class="cars">
+<!-- Машины добавятся через скрипт -->
+</section>
+
+<section id="reviews" class="reviews-section">
+  <h2>Отзывы клиентов</h2>
+
+  <div class="reviews">
+
+    <div class="review-card">
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>«Купил Toyota Camry 2024, оформление заняло всего 1 день. Всё прозрачно и честно!»</p>
+      <h4>— Ержан К.</h4>
+    </div>
+
+    <div class="review-card">
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>«Очень вежливый персонал, помогли выбрать Hyundai Sonata. Рекомендую AutoDrive!»</p>
+      <h4>— Алина М.</h4>
+    </div>
+
+    <div class="review-card">
+      <p>⭐⭐⭐⭐⭐</p>
+      <p>«Лучшие цены в Астане. Быстрое одобрение кредита и отличное обслуживание.»</p>
+      <h4>— Дамир С.</h4>
+    </div>
+
+  </div>
+</section>
+
+<section class="support-section">
+  <h2>Поддержка и возврат авто</h2>
+  <p>Если у вас возникли вопросы по авто или вы хотите вернуть автомобиль, заполните форму ниже.</p>
+
+  <div class="support-cards">
+    <div class="card">
+      <h3>Поддержка клиентов</h3>
+      <p>Свяжитесь с нами по любым вопросам о покупке авто.</p>
+      <a href="https://t.me/+JB6aKP0i5SdiYzEy" class="btn">Написать нам</a>
+    </div>
+    <div class="card">
+      <h3>Возврат автомобиля</h3>
+      <p>Вы можете вернуть авто в течение 14 дней при соблюдении условий.</p>
+      <button class="btn" onclick="document.getElementById('returnForm').style.display='block'">Оформить возврат</button>
+    </div>
+  </div>
+
+  <!-- Форма возврата -->
+  <div id="returnForm" class="return-form" style="display:none;">
+    <h3>Форма возврата автомобиля</h3>
+    <form>
+      <label>Имя:</label>
+      <input type="text" placeholder="Ваше имя" required>
+      
+      <label>Электронная почта:</label>
+      <input type="email" placeholder="example@mail.com" required>
+      
+      <label>Модель авто:</label>
+      <input type="text" placeholder="Toyota Camry" required>
+      
+      <label>Причина возврата:</label>
+      <textarea placeholder="Опишите причину возврата" required></textarea>
+      
+      <button type="submit" class="btn">Отправить заявку</button>
+      <button type="button" class="btn close-btn" onclick="document.getElementById('returnForm').style.display='none'">Закрыть</button>
+    </form>
+  </div>
+</section>
+
+
+<section id="contacts" class="info-section">
+<h2>Контакты</h2>
+<p>Адрес: г. Астана, ул. Жиембет Жырау, 2<br>
+Email: aiu.edu@com</p><p>Номер телефона: 8-747-468-68-04</p>
+</section>
+
+<div id="cart" class="cart">
+  <div class="cart-header">
+    <h2>Корзина</h2>
+    <button id="closeCart">✖</button>
+  </div>
+<ul id="cart-items"></ul>
+<h3>Итого: <span id="total">0</span> ₸</h3>
+<button class="pay-btn" id="payBtn">Оплатить</button>
+</div>
+
+<div id="authModal" class="modal">
+<div class="modal-box">
+<h2>Регистрация / Вход</h2>
+<input type="text" id="username" placeholder="Имя">
+<input type="password" id="password" placeholder="Пароль">
+<button id="registerBtn">Регистрация</button>
+<button id="loginModalBtn">Войти</button>
+<button id="closeModalBtn">Закрыть</button>
+</div>
+</div>
+
+ 
+
+
+<script>
+// ============ JS ============
+document.addEventListener("DOMContentLoaded", function() {
+  const userPanel = document.getElementById("user-panel");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const authModal = document.getElementById("authModal");
+  const usernameInput = document.getElementById("username");
+  const passwordInput = document.getElementById("password");
+  const cartItems = document.getElementById("cart-items");
+  const totalSpan = document.getElementById("total");
+  const cartCount = document.getElementById("cart-count");
+  const cartBlock = document.getElementById("cart");
+
+  const loginBtn = document.getElementById("loginBtn");
+  const cartBtn = document.getElementById("cartBtn");
+  const themeBtn = document.getElementById("themeBtn");
+  const registerBtn = document.getElementById("registerBtn");
+  const loginModalBtn = document.getElementById("loginModalBtn");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  const payBtn = document.getElementById("payBtn");
+
+  const carsSection = document.getElementById("cars");
+
+  let users = JSON.parse(localStorage.getItem("users") || "{}");
+  let currentUser = localStorage.getItem("currentUser") || null;
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+  const cars = [
+    {name:"Toyota Camry 2024", price:15500000, img:"images/camry.jpg", info:"2.5L | 181 л.с."},
+    {name:"Hyundai Sonata 2024", price:14200000, img:"images/sonata.jpg", info:"2.0L | 150 л.с."},
+    {name:"Kia K5 2024", price:16800000, img:"images/k5.jpg", info:"2.5L | 194 л.с."},
+    {name:"Volkswagen Passat", price:10900000, img:"images/passat.jpg", info:"2.0T | 190 л.с."},
+    {name:"Toyota Corolla 2024", price:9800000, img:"images/corolla.jpg", info:"1.6L | 122 л.с."},
+    {name:"Hyundai Elantra 2024", price:10300000, img:"images/elentra.jpg", info:"2.0L | 147 л.с."},
+    {name:"Kia Cerato 2024", price:9100000, img:"images/cerato.jpg", info:"2.0L | 150 л.с."},
+    {name:"Honda Accord 2024", price:13200000, img:"images/accord.jpg", info:"1.5T | 192 л.с."},
+    {name:"Mazda 6 2024", price:8000000, img:"images/mazda6.jpg", info:"2.5L | 187 л.с."},
+    {name:"Skoda Octavia 2024", price:7000000, img:"images/skoda.jpg", info:"1.4T | 150 л.с."},
+    {name:"Volkswagen Jetta 2024", price:11000000, img:"images/jetta.jpg", info:"1.4T | 150 л.с."},
+    {name:"Nissan Altima 2024", price:10300000, img:"images/altima.jpg", info:"2.5L | 188 л.с."},
+    {name:"Ford Mondeo 2024", price:11600000, img:"images/mondeo.jpg", info:"2.0L | 165 л.с."},
+    {name:"Peugeot 508 2024", price:10700000, img:"images/peugeot.jpg", info:"1.6T | 180 л.с."},
+  ];
+
+  function renderCars() {
+    carsSection.innerHTML = "";
+    cars.forEach(car=>{
+      const card = document.createElement("div");
+      card.className = "car-card";
+      card.innerHTML = `
+        <img src="${car.img}" alt="${car.name}">
+        <h3>${car.name}</h3>
+        <p>${car.info}</p>
+        <div class="bottom">
+          <span>${car.price.toLocaleString()} ₸</span>
+          <button>Add</button>
+        </div>
+      `;
+      card.querySelector("button").onclick = ()=>addToCart(car.name, car.price);
+      carsSection.appendChild(card);
+    });
+  }
+
+  function updateAuthUI(){
+    if(currentUser){
+      userPanel.textContent = "👤 " + currentUser;
+      logoutBtn.style.display = "inline-block";
+    } else {
+      userPanel.textContent = "";
+      logoutBtn.style.display = "none";
+    }
+  }
+
+  function openAuth(){ authModal.style.display="flex"; }
+  function closeAuth(){ authModal.style.display="none"; }
+
+  function registerUser(){
+    const login=usernameInput.value.trim();
+    const pass=passwordInput.value.trim();
+    if(!login||!pass){ alert("Введите имя и пароль"); return; }
+    if(users[login]){ alert("Такой пользователь уже есть"); return; }
+    users[login]=pass;
+    localStorage.setItem("users", JSON.stringify(users));
+    currentUser=login;
+    localStorage.setItem("currentUser", login);
+    alert("Регистрация успешна!");
+    closeAuth();
+    updateAuthUI();
+  }
+
+  function loginUser(){
+    const login=usernameInput.value.trim();
+    const pass=passwordInput.value.trim();
+    if(!users[login]){ alert("Пользователь не найден"); return; }
+    if(users[login]!==pass){ alert("Неверный пароль"); return; }
+    currentUser=login;
+    localStorage.setItem("currentUser", login);
+    alert("Вы успешно вошли!");
+    closeAuth();
+    updateAuthUI();
+  }
+
+  function logoutUser(){
+    currentUser=null;
+    localStorage.removeItem("currentUser");
+    alert("Вы успешно вышли");
+    updateAuthUI();
+  }
+
+  function addToCart(name, price){
+    if(!currentUser){ alert("Сначала войдите!"); return; }
+    cart.push({name, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  function removeItem(index){
+    cart.splice(index,1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  function updateCartUI(){
+    cartItems.innerHTML="";
+    let total=0;
+    cart.forEach((item,index)=>{
+      total+=item.price;
+      cartItems.innerHTML+=`<li>${item.name} - ${item.price.toLocaleString()} ₸ <button onclick="removeItem(${index})">❌</button></li>`;
+    });
+    totalSpan.textContent=total.toLocaleString();
+    cartCount.textContent=cart.length;
+  }
+
+  function toggleCartUI(){ cartBlock.classList.toggle("active"); }
+  function payCart(){
+    if(cart.length===0){ alert("Корзина пуста"); return; }
+    alert("Оплата прошла успешно!");
+    cart=[];
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartUI();
+  }
+
+  function toggleThemeUI(){ document.body.classList.toggle("dark"); }
+
+  loginBtn.onclick=openAuth;
+  registerBtn.onclick=registerUser;
+  loginModalBtn.onclick=loginUser;
+  closeModalBtn.onclick=closeAuth;
+  logoutBtn.onclick=logoutUser;
+  cartBtn.onclick=toggleCartUI;
+  payBtn.onclick=payCart;
+  themeBtn.onclick=toggleThemeUI;
+
+  updateAuthUI();
+  updateCartUI();
+  renderCars();
+  const closeCartBtn = document.getElementById("closeCart");
+
+closeCartBtn.onclick = function(){
+  cartBlock.classList.remove("active");
+};
+});
+</script>
+
+</body>
+</html>
